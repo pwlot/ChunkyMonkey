@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+## 0.9.9 - 2026-12-05
+
+- Restore selected checkpoint files with their original staged and unstaged changes.
+- Commit large file selections on Windows and stage individual hunks from multi-file diffs.
+- Use Git’s merge result when checking pull requests, including branches with slashes in their names.
+- Preserve the previous Windows runtime during an update and cancel an active chunk push from the job panel.
+- Keep the latest recovery points and remove older automatic backups after 90 days.
+
 ## 0.9.8 - 2026-12-05
 
 - Use local account settings for Git identities and keep contributor avatars offline.
