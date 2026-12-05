@@ -16,8 +16,8 @@ namespace ChunkyMonkey.GitLfsTools
             return new Report
             {
                 ProjectRoot = root,
-                IsGitRepo = Directory.Exists(Path.Combine(root, ".git")),
-                MissingMeta = MissingMeta(root),
+                IsGitRepo = Directory.Exists(Path.Combine(root, ".git")) || File.Exists(Path.Combine(root, ".git")),
+                MissingMeta = MissingMeta(root, scanWarnings),
                 GeneratedFolders = GeneratedFolders.Where(name => Directory.Exists(Path.Combine(root, name))).ToList(),
                 MissingIgnoreRules = FileRules.Missing(Path.Combine(root, ".gitignore"), ChunkyMonkeyWindowRules.IgnoreRules),
                 MissingLfsRules = FileRules.Missing(Path.Combine(root, ".gitattributes"), ChunkyMonkeyWindowRules.LfsRules),
@@ -26,17 +26,27 @@ namespace ChunkyMonkey.GitLfsTools
             };
         }
 
-        private static List<string> MissingMeta(string root)
+        private static List<string> MissingMeta(string root, List<string> scanWarnings)
         {
             var assets = Path.Combine(root, "Assets");
             if (!Directory.Exists(assets)) return new List<string>();
 
-            return Directory.EnumerateFileSystemEntries(assets, "*", SearchOption.AllDirectories)
-                .Where(path => !path.EndsWith(".meta", StringComparison.OrdinalIgnoreCase))
-                .Where(path => !File.Exists(path + ".meta"))
-                .Select(path => Rel(root, path))
-                .Take(200)
-                .ToList();
+            try
+            {
+                return Directory.EnumerateFileSystemEntries(assets, "*", SearchOption.AllDirectories)
+                    .Select(path => Rel(assets, path))
+                    .Where(relative => !relative.Split('/').Any(part => part.StartsWith(".") || part.EndsWith("~")))
+                    .Where(relative => !relative.EndsWith(".meta", StringComparison.OrdinalIgnoreCase))
+                    .Where(relative => !File.Exists(Path.Combine(assets, relative + ".meta")))
+                    .Select(relative => "Assets/" + relative)
+                    .Take(200)
+                    .ToList();
+            }
+            catch (Exception error) when (error is IOException || error is UnauthorizedAccessException)
+            {
+                scanWarnings.Add($"Metadata check skipped: {error.Message}");
+                return new List<string>();
+            }
         }
 
         private static List<string> FindLargeAssets(string root, List<string> scanWarnings)

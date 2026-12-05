@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+## 0.9.8 - 2026-12-05
+
+- Use local account settings for Git identities and keep contributor avatars offline.
+- Preserve unstaged Git LFS contents, original file encodings, and unrelated changes when restoring checkpoints.
+- Keep both sides of larger text conflicts, including conflicts that show the common ancestor.
+- Open cached repository tabs immediately and check the active repository for incoming commits every minute.
+- Improve Windows update recovery and reduce memory use when previewing large files.
+
 ## 0.9.7 - 2026-09-05
 
 ### Fixes

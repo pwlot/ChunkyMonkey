@@ -125,7 +125,7 @@ The source code is not public.
 
 ChunkyMonkey shells out to local Git. It has no repository service and collects no telemetry.
 
-Risky operations are explicit. Git remotes and optional tools run only when you invoke them using the accounts and endpoints you configure. Bug Report opens a prefilled email for your review. Common secrets, absolute local paths, and recognized remote URLs are redacted automatically. Diagnostics stay local unless you attach them yourself.
+Risky operations are explicit. The active repository checks its remote for new commits every minute. Git uses the accounts and endpoints you configure. Bug Report opens a prefilled email for your review. Common secrets, absolute local paths, and recognized remote URLs are redacted automatically. Diagnostics stay local unless you attach them yourself.
 
 Discarding a hunk or line block creates a local checkpoint first. Merge Doctor creates local backup sessions before writing a resolved conflict file. It stages only the selected file and does not create a commit automatically. MCP write tools require explicit `confirm=true`. Optional AI assistance uses only the service, API key, and endpoint you configure, and only when you request it. API keys are kept in the OS credential store when available.
 
@@ -139,7 +139,7 @@ ChunkyMonkey is proprietary software distributed under the [ChunkyMonkey Softwar
 
 ## Support
 
-Use Bug Report inside ChunkyMonkey for product problems. It opens a prefilled email to [p.pachniewski@gmail.com](mailto:p.pachniewski@gmail.com) with the subject `ChunkyMonkey bug report: [your subject]`. Review it before sending. If the app cannot start, send the same email manually.
+Use Bug Report inside ChunkyMonkey for product problems. It opens a prefilled email to [chunkymonkey@pwlot.com](mailto:chunkymonkey@pwlot.com) with the subject `ChunkyMonkey bug report: [your subject]`. Review it before sending. If the app cannot start, send the same email manually.
 
 Support development:
 

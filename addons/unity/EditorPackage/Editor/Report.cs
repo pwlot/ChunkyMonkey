@@ -18,7 +18,6 @@ namespace ChunkyMonkey.GitLfsTools
             get
             {
                 return MissingMeta.Count +
-                    GeneratedFolders.Count +
                     MissingIgnoreRules.Count +
                     MissingLfsRules.Count +
                     ScanWarnings.Count +
