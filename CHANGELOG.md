@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+## 0.9.10 - 2026-12-06
+
+- Open changed files faster and use less memory when scrolling large side-by-side diffs.
+- Load individual hunk and line actions when you expand them in the file viewer.
+- Recover the update controls when a Windows restart stalls and handle installation paths with non-ASCII characters.
+- Preserve quoted paths and arguments in the in-app Git runner.
+- Redact credentials in quoted authorization headers while keeping ordinary filenames readable in diagnostics.
+
 ## 0.9.9 - 2026-12-05
 
 - Restore selected checkpoint files with their original staged and unstaged changes.
